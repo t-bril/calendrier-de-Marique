@@ -3,7 +3,10 @@ let color = '#007';
 let bg = '#eee'
 let data;
 
-today = new Date().getDate()
+today = new Date().getDate();
+if (new Date().getMonth() < 11){
+    today = 0;
+}
 
 
 function get_info() {
