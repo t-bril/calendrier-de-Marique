@@ -8,7 +8,6 @@ if (new Date().getMonth() < 11){
     today = 0;
 }
 
-
 function get_info() {
   return fetch('data.json')
     .then(response => {
@@ -20,7 +19,7 @@ function get_info() {
     .then(data => data)
     .catch(error => {
       console.error('Failed to fetch data:', error);
-      return undefined; // ou relancer l'erreur selon ton besoin
+      return undefined;
     });
 }
 get_info().then(_info => {set_backgrounds(_info);data =_info});
@@ -43,7 +42,6 @@ for (let i=1; i<=today; i++) {
 
 function set_backgrounds(data) {
     for (let i=1; i<=today; i++) {
-        console.log('url("'+data[i][0]+'")')
         document.getElementById(i).style.backgroundImage = 'url("'+data[i][0]+'")';
     }
     for (let i=today+1; i<=25; i++) {
@@ -60,7 +58,7 @@ function show_box() {
 
 function hide_box() {
     let popupContainer = document.getElementById('popup-container');
-    popupContainer.style.top = '-100vh';
+    popupContainer.style.top = '-1000vh';
 }
 
 function dataShow(daySelected){
@@ -73,5 +71,3 @@ function dataShow(daySelected){
     date.innerHTML = inDate;
     text.innerHTML = inText;
 }
-/*
-*/
